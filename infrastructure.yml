@@ -10,12 +10,12 @@ Parameters:
   VpcId:
     Type: AWS::EC2::VPC::Id
     Description: VPC ID where resources will be deployed
-    Default: vpc-xxxxxxxx  # REPLACE WITH YOUR DEFAULT VPC ID
+    Default: vpc-0e5329d7ec53f0880  # REPLACE WITH YOUR DEFAULT VPC ID
   
   SubnetIds:
     Type: List<AWS::EC2::Subnet::Id>
     Description: Subnet IDs for ECS tasks
-    Default: subnet-xxxxxxxx,subnet-yyyyyyyy  # REPLACE WITH YOUR SUBNET IDs
+    Default: subnet-0d3d89006205ac902,subnet-0e2bd2481b85978d3  # REPLACE WITH YOUR SUBNET IDs
 
 Resources:
   # ECS Cluster
