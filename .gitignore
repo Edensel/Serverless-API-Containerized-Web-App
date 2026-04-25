@@ -1,0 +1,20 @@
+# Local files
+.DS_Store
+*.log
+.env
+node_modules/
+.vscode/
+.idea/
+
+# Docker
+*.pid
+docker-compose.override.yml
+
+# AWS
+*.pem
+*.pem.txt
+*.key
+
+# OS
+Thumbs.db
+desktop.ini
