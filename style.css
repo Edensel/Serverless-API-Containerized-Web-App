@@ -182,6 +182,118 @@ body {
     margin: 5px 0;
 }
 
+/* Projects Section */
+.projects {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+.projects-intro {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 1.1em;
+}
+
+.project-item {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    border: 1px solid #e9ecef;
+}
+
+.project-item:hover {
+    transform: translateX(10px);
+    box-shadow: 0 5px 20px rgba(0,166,126,0.1);
+    border-left: 3px solid #00A67E;
+}
+
+.project-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.project-number {
+    background: linear-gradient(135deg, #00A67E, #008C66);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+.project-header h3 {
+    color: #2c3e50;
+    margin: 0;
+    font-size: 1.3em;
+}
+
+.project-description {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    padding-left: 55px;
+}
+
+.project-details {
+    background: #f8f9fa;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin: 12px 0;
+    font-size: 0.9em;
+    color: #00A67E;
+    padding-left: 55px;
+}
+
+.project-architecture {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-left: 55px;
+}
+
+.arch-tag {
+    background: #e9ecef;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    color: #FF6B35;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.arch-tag:hover {
+    background: #00A67E;
+    color: white;
+    cursor: pointer;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .project-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .project-description,
+    .project-details,
+    .project-architecture {
+        padding-left: 0;
+    }
+    
+    .project-number {
+        margin-bottom: 10px;
+    }
+}
+
 /* Responsive */
 @media (max-width: 768px) {
     .card {
