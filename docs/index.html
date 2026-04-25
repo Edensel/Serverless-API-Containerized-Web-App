@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Class - Moringa School</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Moringa School - AWS DevOps Course</h1>
+            <p class="subtitle">Building DevOps Experts</p>
+        </div>
+
+        <!-- Technical Mentor -->
+        <div class="card highlight">
+            <h2>Technical Mentor</h2>
+            <div class="mentor-info">
+                <div class="mentor-name">Nahashon Kimani</div>
+                <div class="rating">⭐⭐⭐⭐⭐ 5.0 / 5.0</div>
+                <div class="mentor-details">
+                    <p><strong>Teaching Method:</strong> Very articulate in class, excellent at breaking down complex AWS concepts</p>
+                    <p><strong>Student Engagement:</strong> Always listens to students whenever they have questions</p>
+                    <p><strong>Course Coverage:</strong> Exceptional depth and clarity in AWS topics</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course Info -->
+        <div class="card">
+            <h2>Course Overview</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="label">Total Students:</span>
+                    <span class="value">22</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Current Week:</span>
+                    <span class="value">Week 6 of 12</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Course Coverage:</span>
+                    <span class="value">50% Complete</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 50%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Capstone Projects Section -->
+        <div class="card projects">
+            <h2>Capstone Projects</h2>
+            <p class="projects-intro">Comprehensive, production-grade cloud infrastructure projects designed to simulate real-world DevOps scenarios. Each project implements industry best practices for high availability, scalability, security, and operational excellence on AWS.</p>
+
+            <!-- Project 1 -->
+            <div class="project-item">
+                <div class="project-header">
+                    <span class="project-number">01</span>
+                    <h3>Serverless API & Containerized Web App</h3>
+                </div>
+                <div class="project-description">
+                    Design and deploy a hybrid cloud-native application that combines containerized web hosting with serverless backend processing. The web application runs on Amazon ECS Fargate (serverless containers) and displays real-time class information, student feedback, and course progress. A separate REST API built with API Gateway and AWS Lambda receives and processes JSON payloads, logs all requests to CloudWatch for observability, and returns unique submission IDs. The entire infrastructure is automated using AWS CloudFormation Infrastructure as Code (IaC), eliminating manual resource provisioning. This project demonstrates the power of mixing containerization (for consistent web serving) with serverless (for event-driven API processing) while maintaining full observability through CloudWatch dashboards and logs.
+                </div>
+                <div class="project-details">
+                    <strong>Learning Outcomes:</strong> Containerization with Docker, ECS Fargate deployment, Lambda development, API Gateway integration, CloudFormation IaC, CloudWatch monitoring, Hybrid architecture patterns
+                </div>
+                <div class="project-details">
+                    <strong>Technical Implementation:</strong> Nginx web server containerized via Docker, pushed to Amazon ECR; ECS Service running on Fargate with public subnet access; Lambda function (Node.js 20.x) processing POST requests; API Gateway REST API with /submit endpoint; Custom CloudWatch dashboard tracking invocations, errors, and latency
+                </div>
+                <div class="project-architecture">
+                    <span class="arch-tag">Docker → ECR</span>
+                    <span class="arch-tag">ECS Fargate</span>
+                    <span class="arch-tag">API Gateway → Lambda</span>
+                    <span class="arch-tag">CloudFormation</span>
+                    <span class="arch-tag">CloudWatch Dashboard</span>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-item">
+                <div class="project-header">
+                    <span class="project-number">02</span>
+                    <h3>End-to-End CI/CD Pipeline on AWS</h3>
+                </div>
+                <div class="project-description">
+                    Build a fully automated CI/CD pipeline that continuously delivers containerized applications from GitHub to production. When code is pushed to the GitHub repository, AWS CodePipeline automatically triggers the pipeline. AWS CodeBuild fetches the source code, runs unit tests to validate functionality, builds a Docker image, and pushes it to Amazon ECR (Elastic Container Registry). The pipeline then uses AWS CodeDeploy to perform a rolling update of the ECS Fargate service, ensuring zero-downtime deployments. A manual approval stage is configured before production deployment, giving the team the ability to validate changes in a staging environment first. CloudWatch alarms monitor pipeline failures and application health, providing immediate alerts for any issues. This production-grade pipeline reduces deployment time from hours to minutes while maintaining quality and reliability standards.
+                </div>
+                <div class="project-details">
+                    <strong>Learning Outcomes:</strong> CI/CD pipeline architecture, GitHub integration, automated builds and testing, container registry management, ECS deployment strategies, manual approval workflows
+                </div>
+                <div class="project-details">
+                    <strong>Technical Implementation:</strong> CodePipeline with Source (GitHub webhooks), Build (CodeBuild with buildspec.yml), and Deploy (CodeDeploy with appspec.yml) stages; Build environment running Amazon Linux 2; ECR repository for image storage; ECS task definition parameter substitution; S3 bucket for pipeline artifacts; CloudWatch Events for pipeline state changes
+                </div>
+                <div class="project-architecture">
+                    <span class="arch-tag">GitHub → CodePipeline</span>
+                    <span class="arch-tag">CodeBuild → Unit Tests</span>
+                    <span class="arch-tag">ECR → Docker Registry</span>
+                    <span class="arch-tag">CodeDeploy → ECS Rolling Update</span>
+                    <span class="arch-tag">Manual Approval Gate</span>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-item">
+                <div class="project-header">
+                    <span class="project-number">03</span>
+                    <h3>Blue-Green Deployment Strategy</h3>
+                </div>
+                <div class="project-description">
+                    Implement a zero-downtime deployment strategy for a three-tier web application serving a telecommunications provider. The architecture includes separate Blue (current production) and Green (new version) environments, each with EC2 web servers, an optional ECS Fargate app tier, and an Amazon RDS MySQL database shared between environments. Deployments first target the Green environment where the new version is validated using health checks and automated integration tests. Once the Green environment passes validation, traffic is gradually shifted from Blue to Green using Application Load Balancer (ALB) target group weighting. If CloudWatch alarms detect elevated error rates (5XX errors > 5%, latency > 1s, or unhealthy target count > 0), an automated rollback is triggered that switches traffic back to the Blue environment, ensuring customers always see a healthy application. This strategy eliminates downtime during deployments and provides a safety net for production changes.
+                </div>
+                <div class="project-details">
+                    <strong>Learning Outcomes:</strong> Blue-green deployment patterns, ALB traffic management, EC2 auto-scaling groups, RDS database sharing, health check configuration, automated rollback mechanisms, CloudWatch alarm-based triggers
+                </div>
+                <div class="project-details">
+                    <strong>Technical Implementation:</strong> Two identical Auto Scaling Groups (Blue/Green) with EC2 instances; Application Load Balancer with weighted target groups (initial Blue:100, Green:0); Route 53 weighted records; RDS MySQL instance accessible to both environments; Custom health check endpoints (/health); CloudWatch alarms monitoring 5XX rate, latency, and CPU utilization; Lambda function for automated rollback on alarm breach; SNS notifications for deployment status
+                </div>
+                <div class="project-architecture">
+                    <span class="arch-tag">Blue Environment (Current)</span>
+                    <span class="arch-tag">Green Environment (New)</span>
+                    <span class="arch-tag">ALB Weighted Routing</span>
+                    <span class="arch-tag">Health Checks</span>
+                    <span class="arch-tag">CloudWatch Alarms → Auto Rollback</span>
+                    <span class="arch-tag">RDS (Shared Database)</span>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="project-item">
+                <div class="project-header">
+                    <span class="project-number">04</span>
+                    <h3>Advanced IaC & Automated Workflows</h3>
+                </div>
+                <div class="project-description">
+                    Leverage Infrastructure as Code at scale using AWS CDK (Cloud Development Kit) to define cloud resources with modern programming languages (TypeScript/Python). The CDK application deploys a CI/CD pipeline (CodePipeline) that automatically updates infrastructure whenever code changes are pushed—this is "CDK Pipelines" or GitOps approach. At the core of the application is an AWS Step Functions state machine orchestrating a multi-step business workflow with built-in error handling, retries, and parallel execution. Individual workflow tasks are executed by AWS Lambda functions that dynamically retrieve configuration data (database connection strings, API keys, feature flags) from AWS Systems Manager (SSM) Parameter Store with encryption using KMS. This architecture demonstrates advanced cloud-native patterns: infrastructure as software, event-driven orchestration, and secure configuration management.
+                </div>
+                <div class="project-details">
+                    <strong>Learning Outcomes:</strong> AWS CDK development, GitOps-style infrastructure deployment, Step Functions workflow design, Lambda integration patterns, SSM Parameter Store for configuration, event-driven architectures
+                </div>
+                <div class="project-details">
+                    <strong>Technical Implementation:</strong> CDK stack defining CodePipeline, CodeBuild projects, and deployment stages; Step Functions Workflow Studio designing state machines (Task, Choice, Parallel, Wait states); Lambda functions (Python/Node.js) with IAM roles for SSM access; SSM Parameter Store with secure strings (KMS encrypted); CloudTrail for parameter change auditing; X-Ray for distributed tracing across Step Functions and Lambda; CloudWatch Logs Insights for querying execution logs
+                </div>
+                <div class="project-architecture">
+                    <span class="arch-tag">AWS CDK (TypeScript/Python)</span>
+                    <span class="arch-tag">CDK Pipelines (GitOps)</span>
+                    <span class="arch-tag">Step Functions Workflow</span>
+                    <span class="arch-tag">Lambda Tasks</span>
+                    <span class="arch-tag">SSM Parameter Store (KMS)</span>
+                    <span class="arch-tag">X-Ray Tracing</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student Feedback -->
+        <div class="card">
+            <h2>Student Feedback</h2>
+            <div class="feedback">
+                <div class="feedback-item">
+                    <div class="student-name">Densel Esekon - AWS DevOps Student</div>
+                    <p>"The course is generally really good! The way AWS services are explained with real-world examples makes it easy to understand. CloudFormation finally makes sense to me!"</p>
+                </div>
+                <div class="feedback-item">
+                    <div class="student-name">Mercy Nzau - Software Engineer & AWS DevOps Student</div>
+                    <p>"The content is well structured - starting from fundamentals to advanced topics. The hands-on projects have been invaluable for my learning journey. Best cloud course I've taken!"</p>
+                </div>
+                <div class="feedback-item">
+                    <div class="student-name">Marion T. - AWS DevOps Student</div>
+                    <p>"I love how we move from theory to practice immediately. The mentor's articulate explanations and patience with questions makes all the difference. Highly recommend!"</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Deployed on Amazon ECS Fargate | Serverless API Powered by Lambda</p>
+            <p>© 2026 Moringa School - AWS Capstone Project</p>
+        </div>
+    </div>
+</body>
+</html>
