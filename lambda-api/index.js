@@ -1,5 +1,6 @@
 exports.handler = async (event) => {
-    // Parse the incoming data
+    console.log("Lambda invoked with event:", JSON.stringify(event, null, 2));
+    
     let body = {};
     if (event.body) {
         try {
@@ -9,20 +10,7 @@ exports.handler = async (event) => {
         }
     }
     
-    // Log to CloudWatch
-    console.log("📝 Received submission:", JSON.stringify(body, null, 2));
-    
-    // Generate unique ID
     const submissionId = 'AWS-' + Date.now() + '-' + Math.random().toString(36).substring(2, 8);
-    
-    // Class info to return
-    const classInfo = {
-        className: "AWS Cloud Computing",
-        totalStudents: 22,
-        currentWeek: 6,
-        mentor: "Nahashon Kimani",
-        mentorRating: 5.0
-    };
     
     return {
         statusCode: 200,
@@ -35,7 +23,14 @@ exports.handler = async (event) => {
             message: "Data successfully received and logged!",
             submissionId: submissionId,
             timestamp: new Date().toISOString(),
-            classInfo: classInfo
+            classInfo: {
+                className: "AWS DevOps Course",
+                totalStudents: 22,
+                currentWeek: 6,
+                mentor: "Nahashon Kimani",
+                mentorRating: 5.0
+            },
+            receivedData: body
         })
     };
 };
